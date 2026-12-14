@@ -1,0 +1,167 @@
+{
+    "dataset_name": "RAG Knowledge Assistant Retrieval Ground Truth",
+    "dataset_version": "1.1",
+    "document_id": "03b07802-62c7-4388-8bb3-5efd1b018ad7",
+    "collection_name": "jarvis_documents_local",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "evaluation_notes": {
+        "relevance_scale": {
+            "0": "Irrelevant",
+            "1": "Partially relevant",
+            "2": "Directly relevant"
+        },
+        "rule": "Missing source information must not be counted as a retrieval failure.",
+        "judgment_basis": "Manually reviewed candidate chunks and source-coverage evidence.",
+        "limitations": "Some test cases share source material. Expand with independent questions before treating aggregate metrics as representative.",
+        "judgments_status": "Provisional; verify against complete source chunks."
+    },
+    "test_cases": [
+        {
+            "case_id": "RAG-001",
+            "topic": "Database migrations",
+            "query": "How does the JARVIS project handle database migrations?",
+            "source_coverage": "partial",
+            "expected_relevant_chunk_ids": [],
+            "candidate_judgments": [
+                {
+                    "chunk_id": 42,
+                    "relevance": 0,
+                    "reason": "Implementation record introduction without migration details."
+                },
+                {
+                    "chunk_id": 614,
+                    "relevance": 1,
+                    "reason": "Identifies unavailable Flyway and Railway migration source documents."
+                }
+            ],
+            "evaluation_status": "not_evaluable",
+            "reason": "Current source evidence is insufficient to establish the complete migration implementation."
+        },
+        {
+            "case_id": "RAG-002",
+            "topic": "Error handling",
+            "query": "Explain the error handling architecture and exception handling implementation.",
+            "source_coverage": "insufficient",
+            "expected_relevant_chunk_ids": [],
+            "candidate_judgments": [
+                {
+                    "chunk_id": 247,
+                    "relevance": 0,
+                    "reason": "Incident classification guidance, not application exception handling."
+                },
+                {
+                    "chunk_id": 253,
+                    "relevance": 0,
+                    "reason": "Incident documentation procedure, not exception implementation."
+                }
+            ],
+            "evaluation_status": "not_evaluable",
+            "reason": "Actual application exception-handling implementation is not established by the inspected source."
+        },
+        {
+            "case_id": "RAG-003",
+            "topic": "Authentication and authorization",
+            "query": "How are application authentication, JWT tokens and authorization implemented?",
+            "source_coverage": "insufficient",
+            "expected_relevant_chunk_ids": [],
+            "candidate_judgments": [
+                {
+                    "chunk_id": 164,
+                    "relevance": 0,
+                    "reason": "Backend incident category description, not authentication implementation."
+                },
+                {
+                    "chunk_id": 136,
+                    "relevance": 0,
+                    "reason": "Security documentation guidance, not JWT implementation."
+                },
+                {
+                    "chunk_id": 29,
+                    "relevance": 1,
+                    "reason": "Describes security and authorization as architectural requirements, not verified implementation."
+                }
+            ],
+            "evaluation_status": "not_evaluable",
+            "reason": "The inspected evidence describes planned security architecture rather than completed JWT implementation."
+        },
+        {
+            "case_id": "RAG-004",
+            "topic": "CI/CD and deployment",
+            "query": "Explain the implemented CI/CD pipeline and deployment process.",
+            "source_coverage": "available",
+            "expected_relevant_chunk_ids": [
+                233,
+                152
+            ],
+            "candidate_judgments": [
+                {
+                    "chunk_id": 233,
+                    "relevance": 2,
+                    "reason": "Explains the distinction between GitHub Actions CI and Railway deployment."
+                },
+                {
+                    "chunk_id": 152,
+                    "relevance": 2,
+                    "reason": "Provides additional evidence about CI validation and Railway runtime configuration."
+                },
+                {
+                    "chunk_id": 360,
+                    "relevance": 1,
+                    "reason": "Describes the planned AWS Git-based deployment pipeline."
+                },
+                {
+                    "chunk_id": 466,
+                    "relevance": 1,
+                    "reason": "Describes AWS deployment activities, not proof of completed deployment automation."
+                }
+            ],
+            "evaluation_status": "provisionally_evaluable"
+        },
+        {
+            "case_id": "RAG-005",
+            "topic": "CI/CD failure diagnosis",
+            "query": "Why can GitHub Actions pass while the Railway deployment still fails?",
+            "source_coverage": "available",
+            "expected_relevant_chunk_ids": [
+                233,
+                152
+            ],
+            "candidate_judgments": [
+                {
+                    "chunk_id": 233,
+                    "relevance": 2,
+                    "reason": "Explains that CI validation and Railway runtime configuration are separate systems."
+                },
+                {
+                    "chunk_id": 152,
+                    "relevance": 2,
+                    "reason": "Contains the same deployment troubleshooting explanation from another handbook location."
+                }
+            ],
+            "evaluation_status": "provisionally_evaluable"
+        },
+        {
+            "case_id": "RAG-006",
+            "topic": "AWS deployment implementation status",
+            "query": "Is the AWS GitHub Actions deployment pipeline using ECR and EC2 implemented or still planned?",
+            "source_coverage": "available",
+            "expected_relevant_chunk_ids": [
+                500,
+                422
+            ],
+            "candidate_judgments": [
+                {
+                    "chunk_id": 500,
+                    "relevance": 2,
+                    "reason": "Identifies the Git-based AWS deployment pipeline as planned, not yet implemented."
+                },
+                {
+                    "chunk_id": 422,
+                    "relevance": 2,
+                    "reason": "Describes the planned CLI and image deployment workflow."
+                }
+            ],
+            "evaluation_status": "provisionally_evaluable"
+        }
+    ]
+}

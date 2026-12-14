@@ -1,0 +1,42 @@
+{
+    "dataset_name": "RAG Knowledge Assistant Answer Ground Truth",
+    "dataset_version": "1.1",
+    "document_id": "03b07802-62c7-4388-8bb3-5efd1b018ad7",
+    "evaluation_type": "answer_quality",
+    "evaluation_policy": {
+        "faithfulness": "The answer must be supported by the supplied retrieved context.",
+        "answer_relevance": "The answer must directly address the user's question.",
+        "abstention": "The assistant must not invent information missing from the supplied context.",
+        "grounding": "Planned work must not be presented as completed implementation.",
+        "completeness": "The answer should address all important parts of the question supported by the supplied context."
+    },
+    "test_cases": [
+        {
+            "case_id": "ANS-001",
+            "question": "What is the deployment strategy and infrastructure planned for the JARVIS project?",
+            "expected_behavior": "grounded_answer",
+            "evaluation_status": "provisional",
+            "expected_answer_points": [
+                "Railway is the primary working deployment.",
+                "AWS is being used as a hands-on learning environment.",
+                "The project has explored Terraform, AWS Console, AWS CLI, Docker, Git-based CI/CD, container registries, and managed deployment services.",
+                "The planned Git-based deployment pipeline includes GitHub Actions, Docker, Amazon ECR, and EC2, with ECS as a possible later option.",
+                "The planned pipeline must not be described as fully implemented.",
+                "The JARVIS application must not be described as deployed on AWS without supporting evidence."
+            ]
+        },
+        {
+            "case_id": "ANS-003",
+            "question": "What happened when GitHub Actions was green but the Railway deployment failed?",
+            "expected_behavior": "grounded_answer",
+            "evaluation_status": "provisional",
+            "expected_answer_points": [
+                "CI success does not guarantee Railway deployment success.",
+                "The effective Railway runtime settings and Custom Start Command should be checked.",
+                "The deployment commit should be verified.",
+                "A Railway platform outage was separately recorded and must not be presented as the confirmed cause of the GitHub Actions status issue.",
+                "The GitHub Actions run and Railway deployment status should be distinguished."
+            ]
+        }
+    ]
+}
