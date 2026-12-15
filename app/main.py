@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import logging
@@ -14,10 +13,8 @@ from app.core.qdrant_config import (
     get_qdrant_client,
     close_qdrant_client
 )
-
+from app.services.local_qdrant_service import create_local_collection
 from app.middleware.request_logging import RequestLoggingMiddleware
-
-
 
 
 configure_logging()
@@ -36,8 +33,12 @@ async def lifespan(app: FastAPI):
         client = get_qdrant_client()
         client.get_collections()
         logger.info("Qdrant connection established")
+
+        result = create_local_collection()
+        logger.info("Local Qdrant collection: %s", result)
+
     except Exception:
-        logger.exception("Qdrant connection unavailable during startup")
+        logger.exception("Qdrant initialization failed during startup")
 
     yield
 
